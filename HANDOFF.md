@@ -8,7 +8,7 @@ Antigravity, any other AI, or a human. Read it before you start. Update it, and 
 | | |
 | --- | --- |
 | **Phase** | P0, launch window (19 Dec 2026 to 17 Jan 2027). AKT 2027.1 is Fri 15 Jan, KFP Sat 16 Jan. |
-| **Top 3 now** | 1. Grow the AKT and KFP banks through the AI panel pipeline, with a sealed 50-item Shadow pool (P0.4, P0.4b). 2. Cut the home page's marketing copy and the two promises we can't keep before link #1 on Tue 22 Dec (P0.13). 3. Clickable sources and "why not the others" notes (P0.2, P0.3). |
+| **Top 3 now** | 1. Grow the AKT and KFP banks through the AI panel pipeline, with a sealed 50-item Shadow pool (P0.4, P0.4b). 2. Check the question-first home page in draft #28 (P0.13) and launch prerequisites (P0.12). 3. Clickable sources and "why not the others" notes (P0.2, P0.3). |
 | **Governance** | Proposed in draft #27. ADR-0001 still records conditional approvals. Do not activate until independent review is resolved. `docs/ROADMAP.md` 1.0.0 and `docs/RULEBOOK.md` 1.0.0 (ADR-0001), after the review committee's appraisal (`docs/reviews/REVIEW-2026-12-19-plan.md`). The proposed workflow is not active on main. Required-check configuration is separate. |
 | **Updated** | 19 Dec 2026, Codex. Draft #27 integrates the #25 and #26 proposals with the approved identity on main (#29). Drafts only. Do not merge or deploy. |
 <!-- BANNER:end -->
@@ -23,7 +23,7 @@ anything else in this repo except a newer instruction from Jay himself.
 - Examlet (examlet.com) is developed by Jay's company **EyeX Pty Ltd, ACN 669 458 306** ("EyeX": capital E, y, e,
   capital X). ABN Lookup (checked 19 Dec) shows no ABN registered for it (the derived ABN 79 669 458 306 is not
   registered). So the footer and legal pages name EyeX Pty Ltd with its ACN and keep "ABN pending registration"
-  (`content/site.json` `entity_name`, `abn`; the footer test requires the text "ABN"). Not yet done in the code.
+  (`content/site.json` `entity_name`, `abn`; the footer test requires the text "ABN"). Footer updated on the P0.13 branch. Check the legal pages separately.
 - Original idea: Jay and Gary (~2011 to 2014). Original design archive is private on Jay's PC.
 - The problem Jay wants solved: trainees (ACRRM, RACGP and everywhere else) still can't reliably find good past or
   practice questions; colleges recycle old papers and the real exam looks nothing like them.
@@ -154,7 +154,7 @@ are mirrored on Jay's PC under `materials/` (copied 18 Dec; newer files may only
 
 | Workstream | State at pause | Where | Next |
 | --- | --- | --- | --- |
-| Site build | Main includes #29 and its brand assets and manifest. The site bank has 138 AKT, 36 KFP and 24 StAMPS. | this repo | Keep the approved identity. See draft #28 for the question-first home page. |
+| Site build | Main includes #29 and its brand assets and manifest. The site bank has 138 AKT, 36 KFP and 24 StAMPS. | this repo | Keep the approved identity. Draft #28 opens directly on AKT, keeps the #29 header and removes premature comparison claims. |
 | Android app | Design v0 done 19 Dec by a 3-agent committee: PWA + Trusted Web Activity on Google Play, "answer sheet" question screen, Desk/Shelf/You structure, ~70% less copy, paper-and-ink look. | `docs/android/README.md` (decision, build order, Jay's asks) + committee reports in `docs/android/` | Manifest added in #29. Next: P-A.2 service worker (zero cost). Needs Jay: US$25 Play fee (before P-A.6, for internal testing), ABN, package name `com.examlet.app`, OK on the look. |
 | University past-question bank | Private pilot brief, schema, two draft sets, source list and legal reviews recovered. | private project files | No release. The P1 gate and scoped ADR still apply. |
 | Exam calendar | v0.3 (19 Dec 2026): professional sittings plus university exam periods for 2027; counts and verification status are in the project-files README. | https://claude.ai/artifact/VVpq1cciNo8zi5fm3yZACK , `/mnt/project-files/exam-calendar/` (README, `scripts/build.py` + `economics.py`; rebuild with `python3 -I scripts/build.py <folder>`) | Subject-level dates from public per-unit timetables released 4-8 weeks before each period; remaining universities and gaps listed in the README; refresh RACGP 2027.2 and CCE dates; add RANZCP, RCPA, RNZCGP and the UK royal colleges. |
@@ -328,7 +328,7 @@ It is gitignored (`materials/`): never commit it or copy its contents into track
 
 ## Roadmap
 
-The phased plan, gates and backlog are in `docs/ROADMAP.md` (v0 draft). Done so far:
+The phased plan, gates and backlog are in `docs/ROADMAP.md` (v1 proposal on this branch). Done so far:
 
 - [x] Rebuild (PR 4), deploy pipeline, `CLOUDFLARE_API_TOKEN` secret, zone routes.
 - [x] Full reviewed bank live: 138 AKT, 36 KFP (`/kfp`), 24 StAMPS scenarios in circuits A, B and C.
